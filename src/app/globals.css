@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: #0a0a0a;
+  --color-foreground: #f5f5f5;
+  --color-surface: #141414;
+  --color-surface-hover: #1a1a1a;
+  --color-border: #262626;
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a3a3a3;
+  --color-accent: #39FF14;
+  --color-accent-dim: #2bcc10;
+  --color-accent-glow: rgba(57, 255, 20, 0.15);
+  --color-error: #ef4444;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
 }
+
+/* Scrollbar */
+.chat-scroll::-webkit-scrollbar { width: 6px; }
+.chat-scroll::-webkit-scrollbar-track { background: transparent; }
+.chat-scroll::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
+.chat-scroll::-webkit-scrollbar-thumb:hover { background: #333; }
+
+/* Markdown prose overrides */
+.prose-fit h1, .prose-fit h2, .prose-fit h3, .prose-fit h4 {
+  color: #39FF14;
+  font-weight: 600;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+.prose-fit h1 { font-size: 1.25rem; }
+.prose-fit h2 { font-size: 1.125rem; }
+.prose-fit h3 { font-size: 1rem; }
+.prose-fit p { margin-bottom: 0.75em; line-height: 1.6; }
+.prose-fit p:last-child { margin-bottom: 0; }
+.prose-fit code {
+  background: #1a1a1a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-family: var(--font-mono);
+}
+.prose-fit pre {
+  background: #1a1a1a;
+  border: 1px solid #262626;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 0.75em 0;
+}
+.prose-fit pre code {
+  background: none;
+  padding: 0;
+}
+.prose-fit a { color: #39FF14; text-decoration: underline; }
+.prose-fit ul, .prose-fit ol { padding-left: 1.5rem; margin-bottom: 0.75em; }
+.prose-fit li { margin-bottom: 0.25em; line-height: 1.6; }
+.prose-fit strong { color: #f5f5f5; }
+.prose-fit blockquote {
+  border-left: 3px solid #39FF14;
+  padding-left: 1rem;
+  margin: 0.75em 0;
+  color: #a3a3a3;
+}
+.prose-fit table { border-collapse: collapse; width: 100%; margin: 0.75em 0; }
+.prose-fit th, .prose-fit td {
+  border: 1px solid #262626;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+.prose-fit th { background: #1a1a1a; font-weight: 600; }
